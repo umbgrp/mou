@@ -333,11 +333,61 @@
   @page { size: A4 portrait; margin: 0; }
   @media print {
     .no-print, .topbar, .tabs, #toast, .modal-bg, .share-success-box { display: none !important; }
-    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .container { max-width: 100%; margin: 0; padding: 0; }
-    .mou-doc { border: none; border-radius: 0; max-width: 100%; margin: 0; }
-    .mou-page { min-height: 297mm; padding: 13mm 12mm 10mm; }
-    .mou-page-break { border-top: none; }
+    html, body {
+      background: #fff !important;
+      width: 210mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .container { max-width: 210mm !important; width: 210mm !important; margin: 0 !important; padding: 0 !important; }
+    .mou-doc { border: none !important; border-radius: 0 !important; max-width: 210mm !important; width: 210mm !important; margin: 0 !important; overflow: visible !important; }
+    .mou-page {
+      width: 210mm !important;
+      height: 296mm !important;
+      max-height: 296mm !important;
+      min-height: 0 !important;
+      padding: 10mm 11mm 8mm !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    .mou-page-break {
+      border-top: none !important;
+      page-break-before: always !important;
+      break-before: page !important;
+    }
+    /* Tighten Page 2 slightly so all 14 terms + Verification Cards fit on ONE exact A4 page even on Mobile */
+    .terms-list { font-size: 0.78rem !important; line-height: 1.44 !important; margin: 0 !important; padding-left: 18px !important; }
+    .terms-list li { margin-bottom: 4px !important; }
+    .verif-grid {
+      margin-top: 10px !important;
+      gap: 12px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    .verif-card {
+      padding: 8px !important;
+      font-size: 0.76rem !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    .verif-media { min-height: 70px !important; margin: 5px 0 !important; }
+    .verif-card img.vphoto { width: 68px !important; height: 68px !important; }
+    .verif-card img.vsign { max-width: 118px !important; height: 48px !important; }
+    .verif-note { margin-top: 8px !important; padding: 6px 10px !important; font-size: 0.72rem !important; }
+    .mou-title { margin: 6px 0 8px !important; padding: 6px 10px !important; font-size: 1.1rem !important; }
+    .mou-section-bar { margin-top: 8px !important; padding: 5px 10px !important; font-size: 0.84rem !important; }
+    .mou-table { font-size: 0.84rem !important; }
+    .mou-table th, .mou-table td { padding: 5px 8px !important; line-height: 1.28 !important; }
+    .milestone-box { margin-top: 10px !important; padding: 9px !important; }
+    .deliv-box { margin-top: 10px !important; padding: 9px !important; }
+    .mou-footer-note { margin-top: 6px !important; padding-top: 5px !important; font-size: 0.72rem !important; }
   }
 </style>
 </head>
@@ -1165,6 +1215,7 @@ async function saveQuotation() {
         ...f,
         createdById: USER.userId,
         createdByName: USER.name,
+        createdByMobile: USER.email || '',
         staffPhotoBase64: mediaState.staff.photo,
         staffSignatureBase64: staffSig.toDataURL('image/png'),
         staffGpsLat: mediaState.staff.lat,
@@ -1178,6 +1229,7 @@ async function saveQuotation() {
           Access_Token: res.accessToken,
           Created_Timestamp: res.timestamp,
           Created_By_Name: USER.name,
+          Created_By_Mobile: USER.email || '',
           Org_Name: f.orgName, Bed_Number: f.bedNumber,
           Contact_Person: f.contactPerson, Mobile_Number: f.mobileNumber,
           Email_Address: f.emailAddress, Address: f.address, City: f.city, State: f.state,
@@ -1211,6 +1263,7 @@ function previewCurrentForm(unsigned) {
     Quotation_ID: f.quotationId || 'DRAFT-PREVIEW',
     Created_Timestamp: new Date().toISOString(),
     Created_By_Name: USER.name,
+    Created_By_Mobile: USER.email || '',
     Org_Name: f.orgName, Bed_Number: f.bedNumber,
     Contact_Person: f.contactPerson, Mobile_Number: f.mobileNumber,
     Email_Address: f.emailAddress, Address: f.address, City: f.city, State: f.state,
@@ -1366,6 +1419,24 @@ function renderDocument(containerId, q, isUnsigned) {
         </div>
 
         <div class="mou-title">${t('docTitle')}</div>
+
+        <div class="mou-section-bar">Party First (Umbrella Healthcare Consultancy)</div>
+        <table class="mou-table">
+          <colgroup><col class="c-lbl"><col class="c-val"><col class="c-lbl"><col class="c-val"></colgroup>
+          <tr>
+            <th>Organization</th><td><b>Umbrella Healthcare Consultancy</b></td>
+            <th>Website</th><td>umbrellagroup.one</td>
+          </tr>
+          <tr>
+            <th>Representative</th><td>${q.Created_By_Name || USER.name || ''}</td>
+            <th>Mobile Number</th><td>${q.Created_By_Mobile || USER.email || ''}</td>
+          </tr>
+          <tr>
+            <th>City / State</th><td>Kanpur, Uttar Pradesh</td>
+            <th>Email</th><td>umbofficeinfo@gmail.com</td>
+          </tr>
+          <tr><th>Address</th><td colspan="3">105 SMCT Building, Ghurvakhera, Kanpur 208021</td></tr>
+        </table>
 
         <div class="mou-section-bar">Party Second (Client / Organization Details)</div>
         <table class="mou-table">
