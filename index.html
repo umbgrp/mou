@@ -1428,8 +1428,8 @@ function renderDocument(containerId, q, isUnsigned) {
             <th>Website</th><td>umbrellagroup.one</td>
           </tr>
           <tr>
-            <th>Representative</th><td>${q.Created_By_Name || ''}</td>
-            <th>Mobile Number</th><td>${q.Created_By_Mobile || ''}</td>
+            <th>Representative</th><td>${(q.Created_By_Name && !/^\+?[\d\s\-]{10,}$/.test(String(q.Created_By_Name).trim())) ? q.Created_By_Name : ''}</td>
+            <th>Mobile Number</th><td>${q.Created_By_Mobile || (/^\+?[\d\s\-]{10,}$/.test(String(q.Created_By_Name || '').trim()) ? q.Created_By_Name : '')}</td>
           </tr>
           <tr>
             <th>City / State</th><td>Kanpur, Uttar Pradesh</td>
