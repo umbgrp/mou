@@ -1420,16 +1420,16 @@ function renderDocument(containerId, q, isUnsigned) {
 
         <div class="mou-title">${t('docTitle')}</div>
 
-        <div class="mou-section-bar">Party First (Umbrella Healthcare Consultancy)</div>
+        <div class="mou-section-bar">Party First (UMBRELLA)</div>
         <table class="mou-table">
           <colgroup><col class="c-lbl"><col class="c-val"><col class="c-lbl"><col class="c-val"></colgroup>
           <tr>
-            <th>Organization</th><td><b>Umbrella Healthcare Consultancy</b></td>
+            <th>Organization</th><td><b>UMBRELLA</b></td>
             <th>Website</th><td>umbrellagroup.one</td>
           </tr>
           <tr>
-            <th>Representative</th><td>${q.Created_By_Name || USER.name || ''}</td>
-            <th>Mobile Number</th><td>${q.Created_By_Mobile || USER.email || ''}</td>
+            <th>Representative</th><td>${q.Created_By_Name || ''}</td>
+            <th>Mobile Number</th><td>${q.Created_By_Mobile || ''}</td>
           </tr>
           <tr>
             <th>City / State</th><td>Kanpur, Uttar Pradesh</td>
