@@ -116,13 +116,13 @@
   }
   .hidden { display: none !important; }
 
-  /* ===== A4 PORTRAIT PRINTABLE MoU DOCUMENT ===== */
+  /* ===== A4 PORTRAIT PRINTABLE MoU DOCUMENT (v4 Balanced & Filled) ===== */
   .mou-doc {
     background: #fff; border: 1px solid #d1d5db; border-radius: 8px;
     max-width: 210mm; margin: 0 auto 16px; color: #111827;
   }
   .mou-page {
-    padding: 16mm 14mm; position: relative; min-height: 270mm;
+    padding: 14mm 13mm 11mm; position: relative; min-height: 290mm;
     display: flex; flex-direction: column; justify-content: space-between;
   }
   .mou-page-break { page-break-before: always; border-top: 2px dashed var(--gold); }
@@ -134,57 +134,97 @@
     display: flex; justify-content: space-between; align-items: center;
     border-bottom: 3px solid var(--red); padding-bottom: 10px; margin-bottom: 14px; gap: 10px;
   }
-  .mou-header img { height: 54px; width: auto; }
+  .mou-header img { height: 58px; width: auto; }
   .mou-title {
-    font-size: 1.18rem; font-weight: 800; color: var(--red-dark); text-align: center;
-    background: var(--gold-light); border: 1px solid var(--gold); border-radius: 6px;
-    padding: 8px 10px; margin: 10px 0 14px;
+    font-size: 1.24rem; font-weight: 800; color: var(--red-dark); text-align: center;
+    background: var(--gold-light); border: 1.5px solid var(--gold); border-radius: 6px;
+    padding: 10px 12px; margin: 12px 0 16px; letter-spacing: 0.3px;
   }
   .mou-section-bar {
-    background: var(--red); color: #fff; font-weight: 700; font-size: 0.86rem;
-    padding: 6px 10px; border-radius: 4px 4px 0 0; margin-top: 12px;
+    background: var(--red); color: #fff; font-weight: 700; font-size: 0.92rem;
+    padding: 7px 12px; border-radius: 4px 4px 0 0; margin-top: 16px;
   }
-  .mou-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; table-layout: fixed; }
-  .mou-table th, .mou-table td { border: 1px solid #9ca3af; padding: 7px 9px; text-align: left; word-wrap: break-word; }
-  .mou-table th { background: #f3f4f6; font-weight: 700; width: 22%; color: #111; }
-  .mou-table td { width: 28%; }
+  /* Balanced fixed column widths (Label 22% | Value 28%) */
+  .mou-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; table-layout: fixed; }
+  .mou-table col.c-lbl { width: 22%; }
+  .mou-table col.c-val { width: 28%; }
+  .mou-table th, .mou-table td {
+    border: 1px solid #9ca3af; padding: 9px 10px; text-align: left; word-wrap: break-word; line-height: 1.4;
+  }
+  .mou-table th { background: #f3f4f6; font-weight: 700; color: #111; }
 
-  /* 4-Part Payment Milestones box on Page 1 */
+  /* 4-Part Payment Milestones (25% Each) */
   .milestone-box {
-    margin-top: 16px; border: 1.5px solid var(--gold); border-radius: 8px;
-    background: #fffdf5; padding: 12px;
+    margin-top: 18px; border: 1.5px solid var(--gold); border-radius: 8px;
+    background: #fffdf5; padding: 14px;
   }
-  .milestone-title { font-weight: 800; color: var(--red-dark); font-size: 0.88rem; margin-bottom: 8px; text-align: center; }
-  .milestone-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .milestone-title { font-weight: 800; color: var(--red-dark); font-size: 0.95rem; margin-bottom: 10px; text-align: center; }
+  .milestone-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .m-step {
-    background: #fff; border: 1px solid #e5e7eb; border-top: 3px solid var(--red);
-    border-radius: 6px; padding: 8px 6px; text-align: center; font-size: 0.74rem;
+    background: #fff; border: 1px solid #e5e7eb; border-top: 4px solid var(--red);
+    border-radius: 6px; padding: 10px 8px; text-align: center; font-size: 0.8rem; line-height: 1.35;
   }
-  .m-step b { display: block; color: var(--red-dark); font-size: 0.78rem; margin-bottom: 2px; }
+  .m-pct {
+    display: inline-block; background: var(--red); color: #fff; font-weight: 800;
+    font-size: 0.92rem; padding: 2px 9px; border-radius: 12px; margin-bottom: 5px;
+  }
+  .m-step b { display: block; color: var(--red-dark); font-size: 0.82rem; margin-bottom: 3px; }
+
+  /* Key Deliverables Strip to fill Page 1 richly */
+  .deliv-box {
+    margin-top: 18px; border: 1px solid #e5e7eb; border-left: 5px solid var(--red);
+    border-radius: 8px; background: #fafafa; padding: 14px;
+  }
+  .deliv-title { font-weight: 800; color: var(--red-dark); font-size: 0.94rem; margin-bottom: 10px; }
+  .deliv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .d-item {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 8px;
+    text-align: center; font-size: 0.78rem; line-height: 1.35;
+  }
+  .d-icon { font-size: 1.45rem; display: block; margin-bottom: 4px; }
+  .d-item b { display: block; color: #111; margin-bottom: 2px; font-size: 0.82rem; }
 
   .mou-footer-note {
-    border-top: 1px solid #e5e7eb; padding-top: 8px; margin-top: 14px;
-    font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between;
+    border-top: 1.5px solid #e5e7eb; padding-top: 8px; margin-top: 14px;
+    font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; font-weight: 600;
   }
 
-  /* 2-Column Verification Blocks (Staff | Client) */
-  .verif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  /* Page 2 Verification Blocks */
+  .terms-list { font-size: 0.83rem; line-height: 1.56; padding-left: 20px; margin: 0; }
+  .terms-list li { margin-bottom: 7px; }
+  .verif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
   .verif-card {
-    border: 1.5px solid #9ca3af; border-radius: 8px; padding: 10px;
-    text-align: center; font-size: 0.76rem; background: #fafafa;
+    border: 1.5px solid #6b7280; border-radius: 8px; padding: 12px;
+    text-align: center; font-size: 0.82rem; background: #fafafa;
   }
-  .verif-media { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 6px 0; min-height: 76px; }
-  .verif-card img.vphoto { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid #ccc; }
-  .verif-card img.vsign { max-width: 120px; height: 50px; object-fit: contain; background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 2px; }
+  .verif-media { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 8px 0; min-height: 88px; }
+  .verif-card img.vphoto { width: 82px; height: 82px; object-fit: cover; border-radius: 6px; border: 1px solid #ccc; }
+  .verif-card img.vsign { max-width: 135px; height: 56px; object-fit: contain; background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 2px; }
+  .verif-note {
+    margin-top: 12px; background: var(--gold-light); border: 1px solid var(--gold);
+    border-radius: 6px; padding: 8px 12px; font-size: 0.76rem; text-align: center; color: #374151;
+  }
 
-  /* QR Grid on Page 3 */
+  /* Page 3 QR Grid & Training Steps */
   .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
   .qr-card {
     border: 1.5px solid var(--gold); border-radius: 10px; padding: 14px;
     text-align: center; background: var(--gold-light);
   }
   .qr-card img { width: 155px; height: 155px; object-fit: contain; background: #fff; padding: 6px; border-radius: 8px; border: 1px solid #e5e7eb; }
-  .qr-card a { display: inline-block; margin-top: 8px; color: var(--red-dark); font-weight: 800; font-size: 0.9rem; text-decoration: none; }
+  .qr-card a { display: inline-block; margin-top: 8px; color: var(--red-dark); font-weight: 800; font-size: 0.94rem; text-decoration: none; }
+  .guide-box {
+    margin-top: 18px; border: 1.5px solid var(--red); border-radius: 10px;
+    background: #fff5f5; padding: 14px 16px;
+  }
+  .guide-box h3 { margin: 0 0 8px; color: var(--red-dark); font-size: 0.98rem; }
+  .guide-steps { margin: 0; padding-left: 20px; font-size: 0.85rem; line-height: 1.55; color: #1f2937; }
+  .guide-steps li { margin-bottom: 5px; }
+  .contact-strip {
+    margin-top: 14px; background: var(--red-dark); color: #fff; border-radius: 8px;
+    padding: 10px 14px; text-align: center; font-size: 0.84rem;
+  }
+  .contact-strip b { color: #fde68a; }
 
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex;
@@ -198,7 +238,7 @@
     body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .container { max-width: 100%; margin: 0; padding: 0; }
     .mou-doc { border: none; border-radius: 0; max-width: 100%; margin: 0; }
-    .mou-page { min-height: 297mm; padding: 14mm 12mm; }
+    .mou-page { min-height: 297mm; padding: 13mm 12mm 10mm; }
     .mou-page-break { border-top: none; }
   }
 </style>
@@ -245,15 +285,14 @@
     <button class="btn btn-primary" id="loginBtn" onclick="manualLogin()">Login to Quotation Portal</button>
   </div>
 
-  <!-- STAFF PORTAL AREA -->
+  <!-- STAFF PORTAL AREA (Only 2 main tabs: New Quotation & My Quotations) -->
   <div id="staffApp" class="hidden">
     <div class="tabs no-print">
       <button class="tab-btn active" id="tabNew" onclick="openNewBlankForm()" data-i18n="tabNew">New Quotation / MoU</button>
       <button class="tab-btn" id="tabList" onclick="switchTab('list')" data-i18n="tabList">My Quotations</button>
-      <button class="tab-btn" id="tabPreview" onclick="switchTab('preview')" data-i18n="tabPreview">Document Preview</button>
     </div>
 
-    <!-- TAB 1: FORM -->
+    <!-- PANEL 1: FORM -->
     <div id="panelNew">
       <div class="card">
         <h2 id="formHeading" data-i18n="clientDetails">1. Client / Organization Details</h2>
@@ -314,7 +353,7 @@
             <div class="hint">You can edit or clear this if custom fee applies.</div>
           </div>
 
-          <!-- 5 Expense Fields with Custom (Lump Sum) auto-grow textarea -->
+          <!-- 5 Expense Fields with Custom (Auto Lump Sum) auto-grow textarea -->
           <div class="field">
             <label>Auditor Expense</label>
             <select id="auditorExpense" onchange="toggleCustomExp('auditorExpense')">
@@ -409,7 +448,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: LIST -->
+    <!-- PANEL 2: LIST -->
     <div id="panelList" class="hidden">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
@@ -436,9 +475,10 @@
       </div>
     </div>
 
-    <!-- TAB 3: PREVIEW -->
+    <!-- PANEL 3: PREVIEW (Opened via Preview/View buttons — NOT a top tab) -->
     <div id="panelPreview" class="hidden">
       <div class="actions-row no-print" style="margin-bottom:12px;">
+        <button class="btn btn-outline" id="backFromPreviewBtn" onclick="backToFormKeepingData()">← Back to Form (Sign / Photo / GPS)</button>
         <button class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF (A4 Portrait)</button>
         <button class="btn btn-gold" onclick="copyWhatsAppMsg(currentDoc)">📲 Copy WhatsApp Msg</button>
         <button class="btn btn-outline" onclick="copyClientLink(currentDoc)">🔗 Copy Client Sign Link</button>
@@ -485,7 +525,7 @@
       <button class="btn btn-ok" onclick="submitClientSignature()">✅ Confirm &amp; Submit Signed MoU</button>
     </div>
 
-    <!-- CLIENT FEEDBACK BOX (moved to Client end) -->
+    <!-- CLIENT FEEDBACK BOX -->
     <div class="card no-print" style="background:#fffbeb;">
       <h2 style="font-size:0.95rem;">Share Your Feedback / Experience</h2>
       <div class="grid">
@@ -545,6 +585,7 @@ let ALL_QUOTES = [];
 let currentDoc = null;
 let approveTargetId = '';
 let currentLang = 'English';
+let previewReturnTarget = 'new';
 
 const mediaState = {
   staff: { stream: null, photo: '', lat: '', lng: '', time: '' },
@@ -556,7 +597,6 @@ const I18N = {
     appTitle: 'Umbrella Quotation & MoU Portal',
     tabNew: 'New Quotation / MoU',
     tabList: 'My Quotations',
-    tabPreview: 'Document Preview',
     clientDetails: '1. Client / Organization Details',
     orgName: 'Name of Organization *',
     contactPerson: 'Contact Person Name *',
@@ -584,7 +624,6 @@ const I18N = {
     appTitle: 'Umbrella कोटेशन एवं MoU पोर्टल',
     tabNew: 'नया कोटेशन / MoU',
     tabList: 'मेरे कोटेशन',
-    tabPreview: 'डॉक्यूमेंट प्रीव्यू',
     clientDetails: '1. क्लाइंट / संस्था का विवरण',
     orgName: 'संस्था / अस्पताल का नाम *',
     contactPerson: 'संपर्क व्यक्ति का नाम *',
@@ -609,27 +648,27 @@ const I18N = {
     acceptedBy: 'स्वीकारकर्ता (क्लाइंट / अस्पताल)'
   },
   Bangla: {
-    appTitle: 'Umbrella কোটেশন ও MoU পোর্টাল', tabNew: 'নতুন কোটেশন / MoU', tabList: 'আমার কোটেশন', tabPreview: 'ডকুমেন্ট প্রিভিউ',
+    appTitle: 'Umbrella কোটেশন ও MoU পোর্টাল', tabNew: 'নতুন কোটেশন / MoU', tabList: 'আমার কোটেশন',
     docTitle: 'মূল্য কোটেশন ও সমঝোতা স্মারক (MoU)', termsTitle: 'শর্তাবলী', resourcesTitle: 'অফিশিয়াল রিসোর্স ও বিনামূল্যে প্রশিক্ষণ',
     acceptSignTitle: 'এই MoU গ্রহণ করুন ও স্বাক্ষর করুন', preparedBy: 'প্রস্তুতকারক (Umbrella প্রতিনিধি)', acceptedBy: 'গ্রহণকারী (ক্লায়েন্ট / হাসপাতাল)'
   },
   Punjabi: {
-    appTitle: 'Umbrella ਕੋਟੇਸ਼ਨ ਅਤੇ MoU ਪੋਰਟਲ', tabNew: 'ਨਵੀਂ ਕੋਟੇਸ਼ਨ / MoU', tabList: 'ਮੇਰੀਆਂ ਕੋਟੇਸ਼ਨਾਂ', tabPreview: 'ਦਸਤਾਵੇਜ਼ ਪ੍ਰੀਵਿਊ',
+    appTitle: 'Umbrella ਕੋਟੇਸ਼ਨ ਅਤੇ MoU ਪੋਰਟਲ', tabNew: 'ਨਵੀਂ ਕੋਟੇਸ਼ਨ / MoU', tabList: 'ਮੇਰੀਆਂ ਕੋਟੇਸ਼ਨਾਂ',
     docTitle: 'ਕੀਮਤ ਕੋਟੇਸ਼ਨ ਅਤੇ ਸਮਝੌਤਾ (MoU)', termsTitle: 'ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ', resourcesTitle: 'ਅਧਿਕਾਰਤ ਸਰੋਤ ਅਤੇ ਮੁਫ਼ਤ ਸਿਖਲਾਈ',
     acceptSignTitle: 'ਇਸ MoU ਨੂੰ ਸਵੀਕਾਰ ਕਰੋ ਅਤੇ ਦਸਤਖ਼ਤ ਕਰੋ', preparedBy: 'ਤਿਆਰ ਕਰਤਾ (Umbrella ਪ੍ਰਤੀਨਿਧੀ)', acceptedBy: 'ਸਵੀਕਾਰ ਕਰਤਾ (ਕਲਾਇੰਟ / ਹਸਪਤਾਲ)'
   },
   Urdu: {
-    appTitle: 'Umbrella کوٹیشن اور MoU پورٹل', tabNew: 'نیا کوٹیشن / MoU', tabList: 'میرے کوٹیشن', tabPreview: 'دستاویز کا جائزہ',
+    appTitle: 'Umbrella کوٹیشن اور MoU پورٹل', tabNew: 'نیا کوٹیشن / MoU', tabList: 'میرے کوٹیشن',
     docTitle: 'قیمت کوٹیشن اور مفاہمت کی یادداشت (MoU)', termsTitle: 'شرائط و ضوابط', resourcesTitle: 'سرکاری وسائل اور مفت تربیت',
     acceptSignTitle: 'اس MoU کو قبول کریں اور دستخط کریں', preparedBy: 'تیار کنندہ (Umbrella نمائندہ)', acceptedBy: 'قبول کنندہ (کلائنٹ / اسپتال)'
   },
   Telugu: {
-    appTitle: 'Umbrella కొటేషన్ & MoU పోర్టల్', tabNew: 'కొత్త కొటేషన్ / MoU', tabList: 'నా కొటేషన్లు', tabPreview: 'పత్రం ప్రివ్యూ',
+    appTitle: 'Umbrella కొటేషన్ & MoU పోర్టల్', tabNew: 'కొత్త కొటేషన్ / MoU', tabList: 'నా కొటేషన్లు',
     docTitle: 'ధర కొటేషన్ & అవగాహన ఒప్పందం (MoU)', termsTitle: 'నిబంధనలు మరియు షరతులు', resourcesTitle: 'అధికారిక వనరులు మరియు ఉచిత శిక్షణ',
     acceptSignTitle: 'ఈ MoUను అంగీకరించి సంతకం చేయండి', preparedBy: 'తయారు చేసినవారు (Umbrella ప్రతినిధి)', acceptedBy: 'ఆమోదించినవారు (క్లయింట్ / ఆసుపత్రి)'
   },
   Marathi: {
-    appTitle: 'Umbrella कोटेशन आणि MoU पोर्टल', tabNew: 'नवीन कोटेशन / MoU', tabList: 'माझी कोटेशने', tabPreview: 'कागदपत्र पूर्वावलोकन',
+    appTitle: 'Umbrella कोटेशन आणि MoU पोर्टल', tabNew: 'नवीन कोटेशन / MoU', tabList: 'माझी कोटेशने',
     docTitle: 'किंमत कोटेशन आणि सामंजस्य करार (MoU)', termsTitle: 'अटी आणि शर्ती', resourcesTitle: 'अधिकृत संसाधने आणि मोफत प्रशिक्षण',
     acceptSignTitle: 'हा MoU स्वीकारा आणि स्वाक्षरी करा', preparedBy: 'तयार करणारे (Umbrella प्रतिनिधी)', acceptedBy: 'स्वीकार करणारे (क्लायंट / रुग्णालय)'
   }
@@ -658,7 +697,6 @@ function changeLanguage(lang) {
   }
 }
 
-/* Auto-grow textarea & Custom Lump Sum helper */
 function autoGrow(el) {
   el.style.height = 'auto';
   el.style.height = (el.scrollHeight + 2) + 'px';
@@ -936,11 +974,23 @@ function clearSignature(canvasId) {
 }
 
 function switchTab(name) {
-  ['new', 'list', 'preview'].forEach(n => {
-    document.getElementById('tab' + n.charAt(0).toUpperCase() + n.slice(1)).classList.toggle('active', n === name);
-    document.getElementById('panel' + n.charAt(0).toUpperCase() + n.slice(1)).classList.toggle('hidden', n !== name);
-  });
+  document.getElementById('tabNew').classList.toggle('active', name === 'new');
+  document.getElementById('tabList').classList.toggle('active', name === 'list');
+  document.getElementById('panelNew').classList.toggle('hidden', name !== 'new');
+  document.getElementById('panelList').classList.toggle('hidden', name !== 'list');
+  document.getElementById('panelPreview').classList.toggle('hidden', name !== 'preview');
   if (name === 'list') loadQuotationsList();
+}
+
+function backToFormKeepingData() {
+  if (previewReturnTarget === 'list') {
+    switchTab('list');
+  } else {
+    switchTab('new');
+    const vc = document.getElementById('staffVerifyCard');
+    vc.classList.remove('hidden');
+    vc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 }
 
 function openNewBlankForm() {
@@ -955,7 +1005,6 @@ function resetForm() {
   document.getElementById('serviceCode').value = '';
   document.getElementById('slabHint').textContent = 'Select a program to auto-calculate Government Fee.';
   EXP_IDS.forEach(id => setExpenseVal(id, 'Hospital Provide'));
-  // Reset staff verification media
   mediaState.staff = { stream: null, photo: '', lat: '', lng: '', time: '' };
   document.getElementById('staffPhotoPreview').style.display = 'none';
   document.getElementById('staffPhotoPreview').src = '';
@@ -1045,6 +1094,7 @@ async function saveQuotation() {
         document.getElementById('savedMouId').textContent = res.quotationId;
         document.getElementById('afterSaveBox').classList.remove('hidden');
         renderDocument('staffDocContainer', currentDoc, false);
+        previewReturnTarget = 'new';
       }
     }
     if (!res.ok) toast(res.error || 'Error saving.');
@@ -1076,6 +1126,8 @@ function previewCurrentForm(unsigned) {
     Staff_GPS_Time: unsigned ? '' : mediaState.staff.time,
     Status: unsigned ? 'UNSIGNED PREVIEW' : 'Draft'
   };
+  previewReturnTarget = 'new';
+  document.getElementById('backFromPreviewBtn').textContent = '← Back to Form (Sign / Photo / GPS)';
   renderDocument('staffDocContainer', currentDoc, !!unsigned);
   switchTab('preview');
 }
@@ -1119,6 +1171,8 @@ async function loadQuotationsList() {
 
 function viewQuote(idx) {
   currentDoc = ALL_QUOTES[idx];
+  previewReturnTarget = 'list';
+  document.getElementById('backFromPreviewBtn').textContent = '← Back to My Quotations';
   renderDocument('staffDocContainer', currentDoc, false);
   switchTab('preview');
 }
@@ -1176,7 +1230,7 @@ Always and Anywhere With You | umbrellagroup.one`;
   navigator.clipboard.writeText(msg).then(() => toast('WhatsApp message copied!'));
 }
 
-/* ==================== RENDER 3-PAGE A4 PORTRAIT MoU ==================== */
+/* ==================== RENDER 3-PAGE A4 PORTRAIT MoU (v4) ==================== */
 function renderDocument(containerId, q, isUnsigned) {
   if (!q) return;
   const logoRow = (BOOT.links || []).find(l => l.Link_ID === 'LNK-LOGO-HDR');
@@ -1185,7 +1239,7 @@ function renderDocument(containerId, q, isUnsigned) {
   const qrItems = (BOOT.links || []).filter(l => l.Type === 'QR_LINK');
   const termsHtml = (BOOT.terms || []).map(tr => {
     const text = (currentLang === 'Hindi' && tr.Clause_HI) ? tr.Clause_HI : (tr.Clause_EN || '');
-    return `<li style="margin-bottom:5px;"><b>${tr.Category}:</b> ${text}</li>`;
+    return `<li><b>${tr.Category}:</b> ${text}</li>`;
   }).join('');
 
   const qrHtml = qrItems.map(item => {
@@ -1194,7 +1248,7 @@ function renderDocument(containerId, q, isUnsigned) {
     <div class="qr-card">
       ${imgUrl ? `<img src="${imgUrl}" alt="${item.Title}" />` : ''}
       <div><a href="${item.Target_URL}" target="_blank">${item.Title}</a></div>
-      <div style="font-size:0.78rem;color:#374151;margin-top:4px;">${currentLang === 'Hindi' ? (item.Caption_HI || item.Caption_EN) : (item.Caption_EN || '')}</div>
+      <div style="font-size:0.82rem;color:#374151;margin-top:4px;">${currentLang === 'Hindi' ? (item.Caption_HI || item.Caption_EN) : (item.Caption_EN || '')}</div>
     </div>`;
   }).join('');
 
@@ -1205,8 +1259,8 @@ function renderDocument(containerId, q, isUnsigned) {
       <div>
         <div class="mou-header">
           <img src="${logoUrl}" alt="Umbrella" />
-          <div style="text-align:right;font-size:0.8rem;">
-            ${isUnsigned ? `<div style="margin-bottom:3px;"><span class="unsigned-badge">UNSIGNED DRAFT PREVIEW</span></div>` : ''}
+          <div style="text-align:right;font-size:0.84rem;line-height:1.45;">
+            ${isUnsigned ? `<div style="margin-bottom:4px;"><span class="unsigned-badge">UNSIGNED DRAFT PREVIEW</span></div>` : ''}
             <div><b>MoU / Quotation ID:</b> ${q.Quotation_ID || ''}</div>
             <div><b>Date:</b> ${fmtDate(q.Created_Timestamp)}</div>
             <div><b>Status:</b> ${q.Status || 'Draft'}</div>
@@ -1217,6 +1271,7 @@ function renderDocument(containerId, q, isUnsigned) {
 
         <div class="mou-section-bar">Party Second (Client / Organization Details)</div>
         <table class="mou-table">
+          <colgroup><col class="c-lbl"><col class="c-val"><col class="c-lbl"><col class="c-val"></colgroup>
           <tr>
             <th>Organization</th><td><b>${q.Org_Name || ''}</b></td>
             <th>Beds / Units</th><td>${q.Bed_Number || ''}</td>
@@ -1232,11 +1287,12 @@ function renderDocument(containerId, q, isUnsigned) {
           <tr><th>Address</th><td colspan="3">${q.Address || ''}</td></tr>
         </table>
 
-        <div class="mou-section-bar" style="margin-top:16px;">Selected Service &amp; Fee Breakdown</div>
+        <div class="mou-section-bar">Selected Service &amp; Fee Breakdown</div>
         <table class="mou-table">
+          <colgroup><col class="c-lbl"><col class="c-val"><col class="c-lbl"><col class="c-val"></colgroup>
           <tr><th>Service Name</th><td colspan="3"><b>${q.Service_Name || ''}</b></td></tr>
           <tr>
-            <th>Umbrella Consultancy Fee</th><td><b>₹ ${Number(q.Consultancy_Fee || 0).toLocaleString('en-IN')}</b></td>
+            <th>Consultancy Fee</th><td><b>₹ ${Number(q.Consultancy_Fee || 0).toLocaleString('en-IN')}</b></td>
             <th>Government Fee</th><td>${q.Government_Fee || 'As actual'}</td>
           </tr>
           <tr>
@@ -1244,7 +1300,7 @@ function renderDocument(containerId, q, isUnsigned) {
             <th>Key Staff Expense</th><td>${q.Key_Staff_Expense || 'Hospital Provide'}</td>
           </tr>
           <tr>
-            <th>Posters &amp; Wall Painting</th><td>${q.Posters_Wall_Painting || 'Hospital Provide'}</td>
+            <th>Posters &amp; Painting</th><td>${q.Posters_Wall_Painting || 'Hospital Provide'}</td>
             <th>Materials Expense</th><td>${q.Materials_Expense || 'Hospital Provide'}</td>
           </tr>
           <tr><th>Reports (If Any)</th><td colspan="3">${q.Reports_Expense || 'Hospital Provide'}</td></tr>
@@ -1253,10 +1309,20 @@ function renderDocument(containerId, q, isUnsigned) {
         <div class="milestone-box">
           <div class="milestone-title">4-Part Payment Milestone Schedule (in "Umbrella" Named Account)</div>
           <div class="milestone-grid">
-            <div class="m-step"><b>Part 1</b>Work Starting / MoU Signing</div>
-            <div class="m-step"><b>Part 2</b>DA Complete / Form Accepted</div>
-            <div class="m-step"><b>Part 3</b>Onsite / Online Audit</div>
-            <div class="m-step"><b>Part 4</b>Certificate Arrive / Completion</div>
+            <div class="m-step"><span class="m-pct">25%</span><b>Part 1</b>Work Starting / MoU Signing</div>
+            <div class="m-step"><span class="m-pct">25%</span><b>Part 2</b>DA Complete / Form Accepted</div>
+            <div class="m-step"><span class="m-pct">25%</span><b>Part 3</b>Onsite / Online Audit</div>
+            <div class="m-step"><span class="m-pct">25%</span><b>Part 4</b>Certificate Arrive / Completion</div>
+          </div>
+        </div>
+
+        <div class="deliv-box">
+          <div class="deliv-title">Key Deliverables Included in Umbrella Healthcare Consultancy</div>
+          <div class="deliv-grid">
+            <div class="d-item"><span class="d-icon">📋</span><b>Gap Analysis</b>Complete facility &amp; compliance review</div>
+            <div class="d-item"><span class="d-icon">📁</span><b>Documentation</b>SOPs, policies &amp; quality manuals</div>
+            <div class="d-item"><span class="d-icon">🎓</span><b>Staff Training</b>Online &amp; onsite staff awareness</div>
+            <div class="d-item"><span class="d-icon">✅</span><b>Mock Audit</b>Pre-assessment readiness check</div>
           </div>
         </div>
       </div>
@@ -1271,11 +1337,11 @@ function renderDocument(containerId, q, isUnsigned) {
     <div class="mou-page mou-page-break">
       <div>
         <div class="mou-header" style="padding-bottom:6px;margin-bottom:10px;">
-          <img src="${logoUrl}" alt="Umbrella" style="height:38px;" />
-          <div style="font-size:0.78rem;font-weight:700;color:var(--red-dark);">${q.Quotation_ID || ''}</div>
+          <img src="${logoUrl}" alt="Umbrella" style="height:40px;" />
+          <div style="font-size:0.84rem;font-weight:700;color:var(--red-dark);">${q.Quotation_ID || ''}</div>
         </div>
-        <h2 style="color:var(--red-dark);border-bottom:2px solid var(--gold);padding-bottom:4px;margin:0 0 8px;font-size:1.05rem;">${t('termsTitle')}</h2>
-        <ol style="font-size:0.76rem;line-height:1.42;padding-left:18px;margin:0;">${termsHtml}</ol>
+        <h2 style="color:var(--red-dark);border-bottom:2px solid var(--gold);padding-bottom:4px;margin:0 0 10px;font-size:1.12rem;">${t('termsTitle')}</h2>
+        <ol class="terms-list">${termsHtml}</ol>
 
         <div class="verif-grid">
           <div class="verif-card">
@@ -1299,6 +1365,10 @@ function renderDocument(containerId, q, isUnsigned) {
             <div>${fmtDate(q.Client_Signed_Timestamp)}</div>
           </div>
         </div>
+
+        <div class="verif-note">
+          <b>Digital Verification Notice:</b> This document is digitally authenticated with live photograph capture, electronic signature, timestamp, and GPS coordinates recorded at the time of execution.
+        </div>
       </div>
 
       <div class="mou-footer-note">
@@ -1311,12 +1381,26 @@ function renderDocument(containerId, q, isUnsigned) {
     <div class="mou-page mou-page-break">
       <div>
         <div class="mou-header" style="padding-bottom:6px;margin-bottom:10px;">
-          <img src="${logoUrl}" alt="Umbrella" style="height:38px;" />
-          <div style="font-size:0.78rem;font-weight:700;color:var(--red-dark);">${q.Quotation_ID || ''}</div>
+          <img src="${logoUrl}" alt="Umbrella" style="height:40px;" />
+          <div style="font-size:0.84rem;font-weight:700;color:var(--red-dark);">${q.Quotation_ID || ''}</div>
         </div>
-        <h2 style="color:var(--red-dark);border-bottom:2px solid var(--gold);padding-bottom:4px;margin:0 0 8px;font-size:1.1rem;">${t('resourcesTitle')}</h2>
-        <p style="font-size:0.84rem;color:#374151;margin:0 0 12px;">Scan any QR code below with your phone camera to access Free Training, Quality Videos, Official Website, and our Staff Guide Book.</p>
+        <h2 style="color:var(--red-dark);border-bottom:2px solid var(--gold);padding-bottom:4px;margin:0 0 8px;font-size:1.15rem;">${t('resourcesTitle')}</h2>
+        <p style="font-size:0.88rem;color:#374151;margin:0 0 12px;">Scan any QR code below with your phone camera to access Free Training, Quality Videos, Official Website, and our Staff Guide Book.</p>
         <div class="qr-grid">${qrHtml}</div>
+
+        <div class="guide-box">
+          <h3>🎓 How to Sign Up &amp; Access Free Training on Master Portal (मुफ़्त ट्रेनिंग कैसे लें)</h3>
+          <ol class="guide-steps">
+            <li><b>Step 1 — Scan or Visit:</b> Scan the <b>Umbrella Master Portal</b> QR code above or open <b>umbrellaind.github.io/masterportal/</b> on your mobile or computer.</li>
+            <li><b>Step 2 — Free Sign Up:</b> Click on <b>Sign Up / Register</b> and enter your Hospital Name, Staff Name, Mobile Number, and Designation to create your account.</li>
+            <li><b>Step 3 — Start Free Training:</b> Log in and open the <b>Training</b> section to watch NABH / NABL quality awareness modules, track progress, and earn digital certificates.</li>
+            <li><b>Step 4 — Live Support &amp; Complaint Desk:</b> Use the <b>Query &amp; Complaint Desk</b> inside the portal anytime to submit questions, track updates, or request consultancy support.</li>
+          </ol>
+        </div>
+
+        <div class="contact-strip">
+          <b>Umbrella Healthcare Consultancy</b> • Official Website: <b>umbrellagroup.one</b> • Email: <b>umbofficeinfo@gmail.com</b>
+        </div>
       </div>
 
       <div class="mou-footer-note">
