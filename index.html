@@ -232,6 +232,104 @@
   }
   .modal { background: #fff; border-radius: 10px; max-width: 560px; width: 100%; padding: 18px; max-height: 92vh; overflow-y: auto; }
 
+  
+  /* ===== MOBILE SCREEN RESPONSIVE OPTIMIZATION (v6 - ZERO CLIPPING) =====
+     Print/PDF (@media print) remains 100% locked to A4 Portrait */
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .mou-table td, .mou-table th { overflow-wrap: anywhere; word-break: break-word; }
+
+  @media screen and (max-width: 768px) {
+    html, body { overflow-x: hidden; width: 100%; }
+    .topbar { padding: 10px 12px; gap: 8px; }
+    .brand { flex-wrap: nowrap; max-width: 100%; }
+    .brand img { height: 34px; flex-shrink: 0; }
+    .brand h1 { font-size: 0.92rem; line-height: 1.2; }
+    .brand small { font-size: 0.65rem; }
+    .topbar-right { width: 100%; justify-content: space-between; gap: 6px; }
+    .badge-user { font-size: 0.72rem; padding: 4px 8px; }
+    select.lang-sel { font-size: 0.76rem; padding: 5px 6px; max-width: 140px; }
+
+    .container { width: 100%; max-width: 100%; padding: 0 8px 32px; margin: 10px auto; overflow-x: hidden; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .tab-btn { width: 100%; padding: 9px 8px; font-size: 0.82rem; text-align: center; }
+
+    .card { padding: 12px; margin-bottom: 12px; max-width: 100%; overflow: hidden; }
+    .card h2 { font-size: 0.95rem; }
+    .grid { grid-template-columns: 1fr !important; gap: 10px; }
+
+    .actions-row { flex-direction: column; gap: 8px; }
+    .actions-row .btn { width: 100%; justify-content: center; padding: 11px 12px; font-size: 0.86rem; }
+
+    .verify-box { padding: 10px; max-width: 100%; }
+    video.cam-live { max-width: 100%; }
+    canvas.sig-pad { max-width: 100%; width: 100%; height: 155px; }
+
+    /* My Quotations table: clean horizontal scroll inside card */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-wrap table { min-width: 600px; table-layout: auto; }
+
+    /* Document Preview & Client Signing Page: EXACT SAME CONTENT, ZERO CLIPPING */
+    .mou-doc { width: 100%; max-width: 100%; border-radius: 6px; margin: 0 0 12px; overflow: hidden; }
+    .mou-page { min-height: auto !important; padding: 12px 10px !important; width: 100%; }
+    .mou-page-break { margin-top: 10px; padding-top: 14px; border-top: 2px dashed var(--gold); }
+
+    .mou-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .mou-header img { height: 42px; max-width: 100%; }
+    .mou-header > div { text-align: left !important; width: 100%; font-size: 0.78rem !important; }
+    body.rtl .mou-header > div { text-align: right !important; }
+    .mou-title { font-size: 0.95rem; padding: 8px; margin: 8px 0 10px; line-height: 1.3; }
+    .mou-section-bar { font-size: 0.84rem; padding: 6px 8px; }
+
+    /* Convert 4-col tables cleanly into 2-col stacked pairs (Label 40% | Value 60%) so NO text is ever cut off */
+    .mou-table { display: block; width: 100%; table-layout: auto; border: 1px solid #9ca3af; border-top: none; }
+    .mou-table colgroup { display: none; }
+    .mou-table tbody { display: block; width: 100%; }
+    .mou-table tr {
+      display: grid;
+      grid-template-columns: 40% 60%;
+      width: 100%;
+    }
+    .mou-table th, .mou-table td {
+      display: block;
+      width: 100% !important;
+      border: none;
+      border-top: 1px solid #d1d5db;
+      padding: 7px 8px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .mou-table th {
+      background: #f3f4f6;
+      border-right: 1px solid #d1d5db;
+      font-weight: 700;
+    }
+    .mou-table tr:first-child th:first-child,
+    .mou-table tr:first-child td:nth-child(2) {
+      border-top: none;
+    }
+    .mou-table td[colspan="3"] { grid-column: 2 / 3; }
+
+    .milestone-box, .deliv-box, .guide-box { padding: 10px; max-width: 100%; }
+    .milestone-title, .deliv-title { font-size: 0.88rem; }
+    .milestone-grid { grid-template-columns: 1fr 1fr !important; gap: 8px; }
+    .deliv-grid { grid-template-columns: 1fr 1fr !important; gap: 8px; }
+    .m-step, .d-item { padding: 8px 6px; font-size: 0.76rem; }
+
+    .terms-list { font-size: 0.8rem; line-height: 1.5; padding-left: 18px; overflow-wrap: anywhere; }
+    .verif-grid { grid-template-columns: 1fr !important; gap: 10px; }
+    .verif-card { padding: 10px; font-size: 0.78rem; }
+    .qr-grid { grid-template-columns: 1fr !important; gap: 12px; }
+    .qr-card img { width: 165px; height: 165px; max-width: 100%; }
+
+    .guide-steps { font-size: 0.8rem; padding-left: 16px; }
+    .contact-strip { font-size: 0.76rem; padding: 8px 10px; overflow-wrap: anywhere; }
+    .mou-footer-note { flex-direction: column; gap: 2px; text-align: center; font-size: 0.7rem; }
+
+    .modal { padding: 14px; max-height: 94vh; width: 100%; }
+  }
+
   @page { size: A4 portrait; margin: 0; }
   @media print {
     .no-print, .topbar, .tabs, #toast, .modal-bg, .share-success-box { display: none !important; }
